@@ -31,7 +31,7 @@ export function getParentFilter(
   const parentIdFieldType: string = parentField ? parentField.type : 'int';
   const parentIdName: string = parentIdFieldName || 'id';
   result.predicates.push({
-    operator: '=',
+    operator: '==', // FUSE contract: FieldOperators.Equal
     fieldName: childToParentRelation.foreignKeyIndexName,
     valueSerialized: JSON.stringify(parent[parentIdName]),
   });
