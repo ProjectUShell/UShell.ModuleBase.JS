@@ -8,7 +8,8 @@ This files contains a version history including all changes relevant for semanti
 
 ## Upcoming Changes
 
-*(none)*
+ - Fix: parent filter uses the FUSE equals operator `==`
+ - Packages: TypeScript 5.9, prettier 3, tslint removed
 
 
 
