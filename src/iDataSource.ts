@@ -29,4 +29,37 @@ export interface IDataSource {
     pagingParams?: PagingParams,
     sortingParams?: SortingField[],
   ): Promise<PaginatedList>;
+
+  // ---------------------------------------------------------------- optional (since 2.0)
+  // Consumers must check for presence: `if (ds.count) ...`. Data sources that cannot provide an
+  // operation leave it undefined.
+
+  /** OPTIONAL: number of records matching the filter (FUSE-fx `Count`) */
+  count?(filter?: LogicalExpression): Promise<number>;
+
+  /** OPTIONAL: what the backend supports (FUSE-fx `GetCapabilities`) */
+  getCapabilities?(): Promise<IDataSourceCapabilities>;
+
+  /**
+   * OPTIONAL: free text search of the backend (FUSE-fx `GetEntitiesBySearchExpression` + `CountBySearchExpression`),
+   * e.g. for the search field of a generic table. Only usable when `getCapabilities()` reports
+   * `supportsSearchExpressions`; the interpretation of the text is up to the backend.
+   */
+  getRecordsBySearchExpression?(
+    searchExpression: string,
+    pagingParams?: PagingParams,
+    sortingParams?: SortingField[],
+  ): Promise<PaginatedList>;
+}
+
+/** what a data source supports (see FUSE-fx `RepositoryCapabilities`); undefined = unknown */
+export interface IDataSourceCapabilities {
+  canRead?: boolean;
+  canUpdate?: boolean;
+  canAdd?: boolean;
+  canDelete?: boolean;
+  supportsMassupdate?: boolean;
+  supportsKeyUpdate?: boolean;
+  /** `getRecordsBySearchExpression` can be used */
+  supportsSearchExpressions?: boolean;
 }

@@ -8,6 +8,7 @@ This files contains a version history including all changes relevant for semanti
 
 ## Upcoming Changes
 
+ - New Feature: optional members of `IDataSource`: `count(filter)`, `getCapabilities()` (new interface `IDataSourceCapabilities`) and `getRecordsBySearchExpression(searchExpression, paging, sorting)` - maps the FUSE-fx operations `Count`, `GetCapabilities` and `GetEntitiesBySearchExpression`; existing data sources stay valid
  - Fix: parent filter uses the FUSE equals operator `==`
  - Packages: TypeScript 5.9, prettier 3, tslint removed
 
