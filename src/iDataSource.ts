@@ -50,6 +50,19 @@ export interface IDataSource {
     pagingParams?: PagingParams,
     sortingParams?: SortingField[],
   ): Promise<PaginatedList>;
+
+  /**
+   * OPTIONAL: sets the same values in several records (FUSE-fx `MassupdateByKeys`) and returns the keys of
+   * the changed records. Only usable when `getCapabilities()` reports `supportsMassupdate`; `fields` must
+   * not contain key fields.
+   */
+  massupdateByKeys?(keys: any[], fields: { [fieldName: string]: any }): Promise<any[]>;
+
+  /**
+   * OPTIONAL: sets the same values in all records matching the filter (FUSE-fx `Massupdate`) and returns
+   * the keys of the changed records. Only usable when `getCapabilities()` reports `supportsMassupdate`.
+   */
+  massupdate?(filter: LogicalExpression, fields: { [fieldName: string]: any }): Promise<any[]>;
 }
 
 /** what a data source supports (see FUSE-fx `RepositoryCapabilities`); undefined = unknown */
