@@ -10,6 +10,12 @@ export interface IWidgetHost extends IDataSourceManagerWidget {
   fireEvent(name: string, args: object): void;
 
   /**
+   * OPTIONAL (since 2.0): closes the current use case (its tab or modal), e.g. after saving. Fixed use
+   * cases stay open. Check for presence: `widgetHost.closeUsecase?.()`.
+   */
+  closeUsecase?(): void;
+
+  /**
    * Tries to retieve an access token and returns it. If there is alredy a valid token for the gibe source,
    * then it will be retunred directly. Timedout tokens will automatically renewed before returnim them.
    * A return-value of null indicates, that the operation needs to be canceled, beacause of authentication failure
